@@ -23,9 +23,13 @@ Create droplet - adding ssh key
 ## Install Jenkins
 
 `wget -q -O - https://jenkins-ci.org/debian/jenkins-ci.org.key | sudo apt-key add -`
+
 `sh -c 'echo deb http://pkg.jenkins-ci.org/debian binary/ > /etc/apt/sources.list.d/jenkins.list'`
+
 `apt-get update`
+
 `apt-get install jenkins`
+
 `service jenkins start`
 
 ## Install required packages
@@ -39,9 +43,10 @@ Whilst we’ll be managing most of our dependencies through composer rather than
 ### Install Composer
 
 `curl -sS https://getcomposer.org/installer | php`
+
 `mv composer.phar /usr/local/bin/composer`
 
-To test composer is sucessfully installed run:
+To test composer is successfully installed run:
 
 `composer`
 
@@ -72,9 +77,13 @@ Phing Home: $WORKSPACE/vendor/phing/phing
 We'll create a new job called “drupal-template” by loading config from a template file (https://raw.githubusercontent.com/miggle/Migl-Phing-Drupal/master/drupal-template/config.xml)
 
 `su jenkins`
+
 `cd /var/lib/jenkins/jobs`
+
 `mkdir drupal-template`
+
 `cd drupal-template`
+
 `wget https://raw.githubusercontent.com/miggle/Migl-Phing-Drupal/master/drupal-template/config.xml`
 
 Reload configuration from disk at http://{SERVER_IP}:8080/manage 
@@ -112,6 +121,7 @@ Point a domain at the server IP (eg. ci.mydomain.co.uk)
 create a symlink in the apache root pointing to your jenkins workspace.
 
 `mkdir /var/www/vhosts`
+
 `ln -s /var/lib/jenkins/jobs/drupal-template/workspace/docroot /var/www/vhosts/ci.mydomain.co.uk`
 
 Create an apache Vhost
@@ -126,6 +136,7 @@ Edit ServerName - enter your url e.g. ci.mydomain.co.uk
 Edit DocumentRoot - enter: /var/www/vhosts/ci.mydomain.co.uk
 
 `a2ensite ci.mydomain.co.uk.conf`
+
 `apache2ctl -t`
 
 Review the output of the above and restart if all look good!
