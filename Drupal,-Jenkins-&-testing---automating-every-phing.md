@@ -64,12 +64,15 @@ Jenkins is installed on port 8080 by default and will be installed with no secur
 configure Environment variables at http://{SERVER_IP}:8080/configure - tick environment variables
 
   name: PATH
+
   value: $WORKSPACE/bin:$PATH
+
   _Ordering is important as first entries are executed first._
 
 ### Tell Jenkins where Phing will be
 
 Configure phing installations at http://{SERVER_IP}:8080/configure - click Phing Installations
+
 Phing Home: $WORKSPACE/vendor/phing/phing
 
 ### Load default template job
