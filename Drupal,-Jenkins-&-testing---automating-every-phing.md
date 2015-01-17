@@ -6,6 +6,7 @@ All commands assume you’re running Ubuntu 14.04 as root user (unless otherwise
 
 This was primarily put together to accompany a talk at Drupalcamp Brighton 2015.
 
+A video walkthrough is available here: http://youtu.be/A3hwVwaUywE
 
 _Requirements:_
 
