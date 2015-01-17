@@ -125,7 +125,7 @@ create a symlink in the apache root pointing to your jenkins workspace.
 
 `mkdir /var/www/vhosts`
 
-`ln -s /var/lib/jenkins/jobs/drupal-template/workspace/docroot /var/www/vhosts/ci.mydomain.co.uk`
+`ln -s /var/lib/jenkins/workspace/drupal-template/docroot /var/www/vhosts/ci.mydomain.co.uk`
 
 Create an apache Vhost
 
